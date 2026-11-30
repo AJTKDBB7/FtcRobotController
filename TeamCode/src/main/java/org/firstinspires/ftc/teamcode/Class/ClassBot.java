@@ -10,6 +10,7 @@ public class ClassBot extends OpMode {
 
     ClassBench bench = new ClassBench();
     ElapsedTime totalTime = new ElapsedTime();
+    public double x = 0.05;
 
     @Override
     public void init() {
@@ -47,14 +48,30 @@ public class ClassBot extends OpMode {
         telemetry.addData("Left Target Ticks", bench.leftTargetTicks);
         telemetry.addData("Right Target Ticks", bench.rightTargetTicks);
 
+        telemetry.addData("Current Power", x);
+
         telemetry.update();
     }
 
     public void halt() {
+        int i = 0;
+        x = 0.005;
+
         while (!bench.done) {
             telemetry();
             if (((bench.leftTicks >= bench.leftTargetTicks - 5) && (bench.leftTicks <= bench.leftTargetTicks + 5)) && ((bench.rightTargetTicks - 5 <= bench.rightTicks) && (bench.rightTargetTicks + 5 >= bench.rightTicks))) {
                 bench.done = true;
+            }
+
+            if (bench.leftTicks >= i || bench.rightTicks >= i) {
+                if (x < bench.power) {
+                    x += 0.005;
+
+                    bench.leftMotor.setPower(x);
+                    bench.rightMotor.setPower(x);
+
+                    i += 2;
+                }
             }
 
 //            if ((bench.leftTicks > 200 || bench.rightTicks > 200) && ((bench.leftMotorPower < bench.power / 2 && bench.leftMotorPower > bench.power / 6) || (bench.rightMotorPower < bench.power / 2 && bench.rightMotorPower > bench.power / 6))) {
