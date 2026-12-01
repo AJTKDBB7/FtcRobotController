@@ -10,7 +10,7 @@ public class ClassBench {
     public static double leftMotorPower, rightMotorPower, targetDistance, leftDistance, leftTargetDistance, rightDistance, rightTargetDistance;
     public static double leftTicks, rightTicks, targetTicks, wheelDiameter = 9, width = 30, power = 0.3, ticksPerRotation, wheelCircumference;
     public static double motorRatio = 28, gears = 1.6, cmPerTick, leftTargetTicks = 0, rightTargetTicks = 0, degree, internalRatio = 5.33 * 3.61;
-    public static double targetDistanceAngle, targetTicksAngle;
+    public static double targetDistanceAngle, targetTicksAngle, coreMotorRatio = 288, armLength = 14.875, armGears = (double)125/45, armTicksPerDegree, armTargetTicks;
     public static boolean done;
     public static DcMotor leftMotor, rightMotor, armMotor;
 
@@ -81,19 +81,21 @@ public class ClassBench {
             rightTargetTicks = targetTicksAngle * 2;
         }
 
-        leftMotorPower = 0.005;
-        rightMotorPower = 0.005;
+        leftMotorPower = .3;
+        rightMotorPower = .3;
 
         startMoving();
     }
 
-//    public void smooth() {
-//        resetMotors();
-//
-//
-//
-//        startMoving();
-//    }
+    public void moveArm(int targetDegree) {
+
+        armTicksPerDegree = coreMotorRatio * armGears / 360;
+        armTargetTicks = degree * armTicksPerDegree;
+
+        armMotor.setTargetPosition((int) Math.round(armTargetTicks));
+        armMotor.setPower(.5);
+        armMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+    }
 
     public void startMoving() {
         leftMotor.setTargetPosition((int)leftTargetTicks);

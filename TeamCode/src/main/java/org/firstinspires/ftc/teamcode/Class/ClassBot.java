@@ -15,15 +15,20 @@ public class ClassBot extends OpMode {
     @Override
     public void init() {
         bench.init(hardwareMap);
+        bench.resetMotors();
+
+        bench.moveArm(10);
+        bench.resetArm();
     }
 
     public void start() {
-        bench.move(bench, 123, "straight");
-
+        bench.moveArm(10);
         halt();
-        bench.move(bench, 180, "spinLeft");
+        bench.move(bench, 62, "straight");
         halt();
-        bench.move(bench, 123, "straight");
+        bench.move(bench, 90, "pivotLeft");
+        halt();
+        bench.move(bench, 62, "straight");
         halt();
     }
 
@@ -49,6 +54,8 @@ public class ClassBot extends OpMode {
         telemetry.addData("Right Target Ticks", bench.rightTargetTicks);
 
         telemetry.addData("Current Power", x);
+        telemetry.addData("Arm Ticks/Degree", bench.armTicksPerDegree);
+        telemetry.addData("Arm Ticks/Degree", bench.armMotor.getCurrentPosition());
 
         telemetry.update();
     }
@@ -59,36 +66,19 @@ public class ClassBot extends OpMode {
 
         while (!bench.done) {
             telemetry();
-            if (((bench.leftTicks >= bench.leftTargetTicks - 5) && (bench.leftTicks <= bench.leftTargetTicks + 5)) && ((bench.rightTargetTicks - 5 <= bench.rightTicks) && (bench.rightTargetTicks + 5 >= bench.rightTicks))) {
+            if (((bench.leftTicks >= bench.leftTargetTicks - 5) && (bench.leftTicks <= bench.leftTargetTicks + 5)) && ((bench.rightTargetTicks - 5 <= bench.rightTicks) && (bench.rightTargetTicks + 5 >= bench.rightTicks)) && (bench.armTargetTicks - 5 <= bench.armMotor.getCurrentPosition()) && (bench.armTargetTicks + 5 >= bench.armMotor.getCurrentPosition())) {
                 bench.done = true;
             }
 
-            if (bench.leftTicks >= i || bench.rightTicks >= i) {
-                if (x < bench.power) {
-                    x += 0.005;
-
-                    bench.leftMotor.setPower(x);
-                    bench.rightMotor.setPower(x);
-
-                    i += 2;
-                }
-            }
-
-//            if ((bench.leftTicks > 200 || bench.rightTicks > 200) && ((bench.leftMotorPower < bench.power / 2 && bench.leftMotorPower > bench.power / 6) || (bench.rightMotorPower < bench.power / 2 && bench.rightMotorPower > bench.power / 6))) {
+//            if (bench.leftTicks >= i || bench.rightTicks >= i) {
+//                if (x < bench.power) {
+//                    x += 0.005;
 //
-//                bench.leftMotorPower *= 2;
-//                bench.rightMotorPower *= 2;
+//                    bench.leftMotor.setPower(x);
+//                    bench.rightMotor.setPower(x);
 //
-//                bench.leftMotor.setPower(bench.leftMotorPower);
-//                bench.rightMotor.setPower(bench.rightMotorPower);
-//            }
-//            else if ((bench.leftTicks > 600 || bench.rightTicks > 600) && ((bench.leftMotorPower > bench.power / 2 && bench.leftMotorPower < bench.power) || (bench.rightMotorPower > bench.power / 2 && bench.rightMotorPower < bench.power))) {
-//
-//                bench.leftMotorPower *= 1.5;
-//                bench.rightMotorPower *= 1.5;
-//
-//                bench.leftMotor.setPower(bench.leftMotorPower);
-//                bench.rightMotor.setPower(bench.rightMotorPower);
+//                    i += 2;
+//                }
 //            }
         }
     }
