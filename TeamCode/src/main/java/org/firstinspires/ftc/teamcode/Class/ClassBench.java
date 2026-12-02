@@ -5,19 +5,22 @@ import static java.lang.Math.round;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.Servo;
 
 public class ClassBench {
     public static double leftMotorPower, rightMotorPower, targetDistance, leftDistance, leftTargetDistance, rightDistance, rightTargetDistance;
-    public static double leftTicks, rightTicks, targetTicks, wheelDiameter = 9, width = 30, power = 0.3, ticksPerRotation, wheelCircumference;
+    public static double leftTicks, rightTicks, targetTicks, wheelDiameter = 9, width = 30, power = 0.5, ticksPerRotation, wheelCircumference;
     public static double motorRatio = 28, gears = 1.6, cmPerTick, leftTargetTicks = 0, rightTargetTicks = 0, degree, internalRatio = 5.33 * 3.61;
     public static double targetDistanceAngle, targetTicksAngle, coreMotorRatio = 288, armLength = 14.875, armGears = (double)125/45, armTicksPerDegree, armTargetTicks;
     public static boolean done;
     public static DcMotor leftMotor, rightMotor, armMotor;
+    public static Servo clawServo;
 
     public void init(HardwareMap hwMap) {
         leftMotor = hwMap.get(DcMotor.class, "left_motor");
         rightMotor = hwMap.get(DcMotor.class, "right_motor");
         armMotor = hwMap.get(DcMotor.class, "arm_motor");
+        clawServo = hwMap.get(Servo.class, "claw_servo");
 
         leftMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         rightMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
@@ -65,24 +68,24 @@ public class ClassBench {
             rightTargetTicks = targetTicks;
         }
         else if (direction.equals("spinLeft")) {
-            leftTargetTicks = -targetTicksAngle;
+            leftTargetTicks = -(targetTicksAngle);
             rightTargetTicks = targetTicksAngle;
         }
         else if (direction.equals("spinRight")) {
-            rightTargetTicks = -targetTicksAngle;
+            rightTargetTicks = -(targetTicksAngle);
             leftTargetTicks = targetTicksAngle;
         }
         else if (direction.equals("pivotLeft")) {
-            leftTargetTicks = targetTicksAngle * 2;
-            rightTargetTicks = 0;
-        }
-        else if (direction.equals("pivotRight")) {
             leftTargetTicks = 0;
             rightTargetTicks = targetTicksAngle * 2;
         }
+        else if (direction.equals("pivotRight")) {
+            leftTargetTicks = targetTicksAngle * 2;
+            rightTargetTicks = 0;
+        }
 
-        leftMotorPower = .3;
-        rightMotorPower = .3;
+        leftMotorPower = .05;
+        rightMotorPower = .05;
 
         startMoving();
     }
@@ -90,10 +93,10 @@ public class ClassBench {
     public void moveArm(int targetDegree) {
 
         armTicksPerDegree = coreMotorRatio * armGears / 360;
-        armTargetTicks = degree * armTicksPerDegree;
+        armTargetTicks = targetDegree * armTicksPerDegree;
 
         armMotor.setTargetPosition((int) Math.round(armTargetTicks));
-        armMotor.setPower(.5);
+        armMotor.setPower(.3);
         armMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
     }
 

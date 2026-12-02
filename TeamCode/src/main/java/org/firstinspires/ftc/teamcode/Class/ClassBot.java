@@ -17,19 +17,29 @@ public class ClassBot extends OpMode {
         bench.init(hardwareMap);
         bench.resetMotors();
 
-        bench.moveArm(10);
         bench.resetArm();
+//        bench.moveArm(-20);
     }
 
     public void start() {
-        bench.moveArm(10);
+        bench.resetArm();
+        bench.moveArm(35);
+        bench.move(bench, 61, "straight");
         halt();
-        bench.move(bench, 62, "straight");
+        bench.move(bench, 90, "pivotRight");
         halt();
-        bench.move(bench, 90, "pivotLeft");
+        bench.move(bench, 31, "straight");
         halt();
-        bench.move(bench, 62, "straight");
+        bench.moveArm(0);
         halt();
+        halt(3);
+        bench.moveArm(35);
+        bench.move(bench, -31, "straight");
+        halt();
+        bench.move(bench, -90, "pivotRight");
+        halt();
+        bench.moveArm(70);
+        bench.move(bench, 31, "straight");
     }
 
     @Override
@@ -54,15 +64,17 @@ public class ClassBot extends OpMode {
         telemetry.addData("Right Target Ticks", bench.rightTargetTicks);
 
         telemetry.addData("Current Power", x);
+
+        telemetry.addData("ArmTargetTicks", bench.armTargetTicks);
         telemetry.addData("Arm Ticks/Degree", bench.armTicksPerDegree);
-        telemetry.addData("Arm Ticks/Degree", bench.armMotor.getCurrentPosition());
+        telemetry.addData("Arm Position", bench.armMotor.getCurrentPosition());
 
         telemetry.update();
     }
 
     public void halt() {
         int i = 0;
-        x = 0.005;
+        x = 0.05;
 
         while (!bench.done) {
             telemetry();
@@ -72,7 +84,7 @@ public class ClassBot extends OpMode {
 
 //            if (bench.leftTicks >= i || bench.rightTicks >= i) {
 //                if (x < bench.power) {
-//                    x += 0.005;
+//                    x += 0.05;
 //
 //                    bench.leftMotor.setPower(x);
 //                    bench.rightMotor.setPower(x);
@@ -80,6 +92,15 @@ public class ClassBot extends OpMode {
 //                    i += 2;
 //                }
 //            }
+            halt(0.1);
+        }
+    }
+
+    public void halt(double sec) {
+        ElapsedTime stopTime = new ElapsedTime();
+
+        while (stopTime.time() < sec) {
+            telemetry();
         }
     }
 }
