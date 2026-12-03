@@ -9,7 +9,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 
 public class ClassBench {
     public static double leftMotorPower, rightMotorPower, targetDistance, leftDistance, leftTargetDistance, rightDistance, rightTargetDistance;
-    public static double leftTicks, rightTicks, targetTicks, wheelDiameter = 9, width = 30, power = 0.5, ticksPerRotation, wheelCircumference;
+    public static double leftTicks, rightTicks, targetTicks, wheelDiameter = 9, width = 30, power = 0.3, ticksPerRotation, wheelCircumference;
     public static double motorRatio = 28, gears = 1.6, cmPerTick, leftTargetTicks = 0, rightTargetTicks = 0, degree, internalRatio = 5.33 * 3.61;
     public static double targetDistanceAngle, targetTicksAngle, coreMotorRatio = 288, armLength = 14.875, armGears = (double)125/45, armTicksPerDegree, armTargetTicks;
     public static boolean done;
@@ -84,8 +84,8 @@ public class ClassBench {
             rightTargetTicks = 0;
         }
 
-        leftMotorPower = .05;
-        rightMotorPower = .05;
+        leftMotorPower = power;
+        rightMotorPower = power;
 
         startMoving();
     }
@@ -98,6 +98,16 @@ public class ClassBench {
         armMotor.setTargetPosition((int) Math.round(armTargetTicks));
         armMotor.setPower(.3);
         armMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+    }
+
+    public void moveClaw(String state) {
+
+        if (state.equals("open")) {
+            clawServo.setPosition(0.5);
+        }
+        else if (state.equals("closed")) {
+            clawServo.setPosition(0.25);
+        }
     }
 
     public void startMoving() {

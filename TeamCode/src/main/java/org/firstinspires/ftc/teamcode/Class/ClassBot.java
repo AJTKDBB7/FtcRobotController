@@ -17,6 +17,7 @@ public class ClassBot extends OpMode {
         bench.init(hardwareMap);
         bench.resetMotors();
 
+        bench.moveClaw("closed");
         bench.resetArm();
 //        bench.moveArm(-20);
     }
@@ -32,7 +33,10 @@ public class ClassBot extends OpMode {
         halt();
         bench.moveArm(0);
         halt();
+        bench.moveClaw("open");
         halt(3);
+        bench.moveClaw("closed");
+        halt(0.5);
         bench.moveArm(35);
         bench.move(bench, -31, "straight");
         halt();
@@ -40,6 +44,10 @@ public class ClassBot extends OpMode {
         halt();
         bench.moveArm(70);
         bench.move(bench, 31, "straight");
+        halt();
+        bench.moveClaw("open");
+        halt(0.5);
+        telemetry.speak("Thank You");
     }
 
     @Override
