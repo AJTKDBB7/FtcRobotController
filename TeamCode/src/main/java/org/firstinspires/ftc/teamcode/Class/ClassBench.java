@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.hardware.TouchSensor;
 
 public class ClassBench {
     public static double leftMotorPower, rightMotorPower, targetDistance, leftDistance, leftTargetDistance, rightDistance, rightTargetDistance;
@@ -15,12 +16,14 @@ public class ClassBench {
     public static boolean done;
     public static DcMotor leftMotor, rightMotor, armMotor;
     public static Servo clawServo;
+    public static TouchSensor touchSensor;
 
     public void init(HardwareMap hwMap) {
         leftMotor = hwMap.get(DcMotor.class, "left_motor");
         rightMotor = hwMap.get(DcMotor.class, "right_motor");
         armMotor = hwMap.get(DcMotor.class, "arm_motor");
         clawServo = hwMap.get(Servo.class, "claw_servo");
+        touchSensor = hwMap.get(TouchSensor.class, "touch_sensor");
 
         leftMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         rightMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
@@ -28,7 +31,7 @@ public class ClassBench {
 
         leftMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         rightMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        armMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        armMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         leftMotor.setDirection(DcMotorSimple.Direction.REVERSE);
     }
